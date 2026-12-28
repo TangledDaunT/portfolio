@@ -6,8 +6,8 @@
 - [GitHub](https://github.com/TangledDaunT): Open-source projects and contributions
 
 ## Latest Work
-- The Open Limits: B2B Shopify, website and business automation work
-- Sellbird: cold email system in production, per-company personalised outreach with reply handling
+- The Open Limits: Shreyansh works at this B2B Shopify, website and business automation agency. He does not run it.
+- Sellbird: cold email system Shreyansh uses in his work for per-company personalised outreach with reply handling. He did not build Sellbird.
 - AI Autonomous Advertising Agency: multi-agent ad research, scriptwriting, review and production system, in research phase
 - Open source: contributions focused on official Anthropic (Claude) and OpenAI repositories, fixing open issues
 
