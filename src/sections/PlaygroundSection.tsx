@@ -1,223 +1,161 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import FadeIn from '../components/FadeIn';
-import PacmanGame from '../components/PacmanGame';
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Dices, Gamepad2, Palette, Check, Copy } from 'lucide-react'
+import PacmanGame from '../components/PacmanGame'
 
-// Dice Roller Component
 const DiceRoller = () => {
-  const [dice, setDice] = useState([1, 1]);
-  const [rolling, setRolling] = useState(false);
+  const [dice, setDice] = useState([1, 1])
+  const [rolling, setRolling] = useState(false)
+  const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅']
 
-  const rollDice = () => {
-    setRolling(true);
+  const roll = () => {
+    setRolling(true)
+    const spin = setInterval(() => {
+      setDice([Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1])
+    }, 80)
     setTimeout(() => {
-      setDice([
-        Math.floor(Math.random() * 6) + 1,
-        Math.floor(Math.random() * 6) + 1,
-      ]);
-      setRolling(false);
-    }, 500);
-  };
-
-  const diceFaces = [
-    '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'
-  ];
+      clearInterval(spin)
+      setDice([Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1])
+      setRolling(false)
+    }, 550)
+  }
 
   return (
-    <div className="bg-[#0C0C0C] rounded-3xl p-8 border-2 border-[#D7E2EA]/20">
-      <div className="flex flex-col items-center gap-6">
-        <div className="flex gap-8">
-          {dice.map((d, i) => (
-            <motion.div
-              key={i}
-              animate={{ rotate: rolling ? 360 : 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-[120px] text-[#D7E2EA]"
-            >
-              {diceFaces[d - 1]}
-            </motion.div>
-          ))}
-        </div>
-        <div className="text-[#D7E2EA] text-2xl font-bold">
-          Total: {dice[0] + dice[1]}
-        </div>
-        <button
-          onClick={rollDice}
-          disabled={rolling}
-          className="px-8 py-3 bg-gradient-to-r from-[#646973] to-[#BBCCD7] text-[#0C0C0C] font-semibold rounded-full hover:opacity-90 transition-opacity disabled:opacity-50"
-        >
-          {rolling ? 'Rolling...' : 'Roll Dice'}
-        </button>
-      </div>
-    </div>
-  );
-};
-
-// Color Generator Component
-const ColorGenerator = () => {
-  const [palette, setPalette] = useState([
-    '#646973', '#BBCCD7', '#0C0C0C', '#D7E2EA', '#B600A8'
-  ]);
-
-  const generatePalette = () => {
-    const newPalette = [];
-    for (let i = 0; i < 5; i++) {
-      const hue = Math.floor(Math.random() * 360);
-      const saturation = 30 + Math.floor(Math.random() * 50);
-      const lightness = 20 + Math.floor(Math.random() * 60);
-      newPalette.push(`hsl(${hue}, ${saturation}%, ${lightness}%)`);
-    }
-    setPalette(newPalette);
-  };
-
-  const copyColor = (color: string) => {
-    navigator.clipboard.writeText(color);
-  };
-
-  return (
-    <div className="bg-[#0C0C0C] rounded-3xl p-8 border-2 border-[#D7E2EA]/20">
-      <div className="flex flex-col items-center gap-6">
-        <div className="flex gap-4 w-full max-w-xl">
-          {palette.map((color, i) => (
-            <motion.button
-              key={i}
-              className="flex-1 h-24 rounded-lg cursor-pointer hover:scale-110 transition-transform"
-              style={{ backgroundColor: color }}
-              onClick={() => copyColor(color)}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Click to copy"
-            >
-              <div className="h-full flex items-end justify-center pb-2">
-                <span className="text-xs font-mono bg-black/20 px-2 py-1 rounded" style={{ color: '#fff' }}>
-                  {color}
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-        <button
-          onClick={generatePalette}
-          className="px-8 py-3 bg-gradient-to-r from-[#646973] to-[#BBCCD7] text-[#0C0C0C] font-semibold rounded-full hover:opacity-90 transition-opacity"
-        >
-          Generate New Palette
-        </button>
-      </div>
-    </div>
-  );
-};
-
-const PlaygroundSection = () => {
-  const [activeGame, setActiveGame] = useState<string | null>(null);
-
-  const games = [
-    {
-      id: 'pacman',
-      name: 'Pac-Man',
-      description: 'Classic arcade game - eat all dots while avoiding ghosts!',
-      icon: '🎮',
-      gradient: 'from-yellow-500 to-orange-500',
-    },
-    {
-      id: 'dice',
-      name: 'Dice Roller',
-      description: 'Roll virtual dice for fun or decision making',
-      icon: '🎲',
-      gradient: 'from-purple-500 to-pink-500',
-    },
-    {
-      id: 'colors',
-      name: 'Color Generator',
-      description: 'Generate beautiful color palettes for design',
-      icon: '🎨',
-      gradient: 'from-blue-500 to-cyan-500',
-    },
-  ];
-
-  return (
-    <section id="playground" aria-labelledby="playground-heading" className="bg-white rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32">
-      <div className="max-w-6xl mx-auto">
-        <FadeIn delay={0} y={40}>
-          <h2
-            id="playground-heading"
-            className="text-[#0C0C0C] font-black uppercase text-center mb-16 sm:mb-20"
-            style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+    <div className="flex w-full flex-col items-center gap-6 rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm">
+      <div className="flex gap-8" aria-live="polite">
+        {dice.map((d, i) => (
+          <motion.div
+            key={i}
+            animate={{ rotate: rolling ? [0, -14, 14, 0] : 0, y: rolling ? [0, -12, 0] : 0 }}
+            transition={{ duration: 0.55 }}
+            className="text-[96px] leading-none text-neutral-900"
           >
-            Playground
-          </h2>
-        </FadeIn>
-
-        <FadeIn delay={0.1} y={30}>
-          <p className="text-center text-[#0C0C0C]/60 font-light text-lg mb-12 max-w-2xl mx-auto">
-            Take a break and play some mini-games! Built with vanilla JS and Canvas API.
-          </p>
-        </FadeIn>
-
-        {/* Game Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {games.map((game) => (
-            <motion.button
-              key={game.id}
-              onClick={() => setActiveGame(activeGame === game.id ? null : game.id)}
-              className={`relative p-6 rounded-3xl bg-gradient-to-br ${game.gradient} text-white text-left transform transition-all ${
-                activeGame === game.id ? 'scale-105' : 'hover:scale-105'
-              }`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <div className="text-4xl mb-4">{game.icon}</div>
-              <h3 className="font-bold text-xl mb-2">{game.name}</h3>
-              <p className="text-sm opacity-90">{game.description}</p>
-              {activeGame === game.id && (
-                <div className="absolute top-2 right-2">
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                </div>
-              )}
-            </motion.button>
-          ))}
-        </div>
-
-        {/* Active Game Display */}
-        <AnimatePresence>
-          {activeGame === 'pacman' && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="flex justify-center"
-            >
-              <PacmanGame />
-            </motion.div>
-          )}
-          {activeGame === 'dice' && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="flex justify-center"
-            >
-              <DiceRoller />
-            </motion.div>
-          )}
-          {activeGame === 'colors' && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="flex justify-center"
-            >
-              <ColorGenerator />
-            </motion.div>
-          )}
-        </AnimatePresence>
+            {faces[d - 1]}
+          </motion.div>
+        ))}
       </div>
-    </section>
-  );
-};
+      <p className="text-xl font-semibold">Total: {dice[0] + dice[1]}</p>
+      <button
+        onClick={roll}
+        disabled={rolling}
+        className="rounded-full bg-neutral-900 px-7 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:opacity-50"
+      >
+        {rolling ? 'Rolling...' : 'Roll dice'}
+      </button>
+    </div>
+  )
+}
 
-export default PlaygroundSection;
+const ColorGenerator = () => {
+  const [palette, setPalette] = useState(['#1c1917', '#d97706', '#f59e0b', '#e7e5e4', '#78716c'])
+  const [copied, setCopied] = useState<string | null>(null)
+
+  const generate = () => {
+    const base = Math.floor(Math.random() * 360)
+    setPalette([0, 40, 90, 180, 300].map((offset) => {
+      const hue = (base + offset) % 360
+      const sat = 35 + Math.floor(Math.random() * 45)
+      const light = 25 + Math.floor(Math.random() * 55)
+      return `hsl(${hue}, ${sat}%, ${light}%)`
+    }))
+    setCopied(null)
+  }
+
+  const copy = async (color: string) => {
+    try {
+      await navigator.clipboard.writeText(color)
+      setCopied(color)
+    } catch {
+      setCopied(null)
+    }
+  }
+
+  return (
+    <div className="flex w-full flex-col items-center gap-6 rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm">
+      <div className="flex w-full max-w-xl gap-3">
+        {palette.map((color) => (
+          <motion.button
+            key={color}
+            layout
+            whileHover={{ scale: 1.06, y: -4 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => copy(color)}
+            title="Click to copy"
+            aria-label={`Copy colour ${color}`}
+            className="flex h-28 flex-1 items-end justify-center rounded-2xl pb-2"
+            style={{ backgroundColor: color }}
+          >
+            <span className="flex items-center gap-1 rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-white">
+              {copied === color ? <Check size={10} /> : <Copy size={10} />}
+              {color.replace('hsl(', '').replace(')', '')}
+            </span>
+          </motion.button>
+        ))}
+      </div>
+      <button
+        onClick={generate}
+        className="rounded-full bg-neutral-900 px-7 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700"
+      >
+        Generate palette
+      </button>
+      <p className="text-sm text-neutral-400">Click any colour to copy it.</p>
+    </div>
+  )
+}
+
+const games = [
+  { id: 'pacman', name: 'Pac-Man', description: 'Classic arcade. Eat the dots, dodge the ghosts.', Icon: Gamepad2 },
+  { id: 'dice', name: 'Dice Roller', description: 'Two dice, one decision. Roll and see.', Icon: Dices },
+  { id: 'colors', name: 'Colour Generator', description: 'Generate a palette, click to copy any colour.', Icon: Palette },
+] as const
+
+type GameId = (typeof games)[number]['id']
+
+export default function PlaygroundSection() {
+  const [active, setActive] = useState<GameId | null>(null)
+
+  return (
+    <section id="playground" className="border-t border-neutral-200 py-16">
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-widest text-neutral-400">Playground</h2>
+      <p className="mb-10 max-w-xl leading-relaxed text-neutral-600">
+        The games from the old portfolio, back by popular demand. Take a break, they run right here.
+      </p>
+      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        {games.map(({ id, name, description, Icon }) => (
+          <motion.button
+            key={id}
+            onClick={() => setActive(active === id ? null : id)}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+            aria-expanded={active === id}
+            className={`rounded-3xl border p-6 text-left shadow-sm transition ${
+              active === id
+                ? 'border-neutral-900 bg-neutral-900 text-white'
+                : 'border-neutral-200 bg-white text-neutral-900 hover:border-neutral-400'
+            }`}
+          >
+            <Icon size={26} className={active === id ? 'text-amber-400' : 'text-amber-600'} />
+            <h3 className="mt-4 font-semibold">{name}</h3>
+            <p className={`mt-1 text-sm leading-relaxed ${active === id ? 'text-neutral-300' : 'text-neutral-500'}`}>{description}</p>
+          </motion.button>
+        ))}
+      </div>
+      <AnimatePresence mode="wait">
+        {active && (
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="flex justify-center overflow-x-auto"
+          >
+            {active === 'pacman' && <PacmanGame />}
+            {active === 'dice' && <DiceRoller />}
+            {active === 'colors' && <ColorGenerator />}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  )
+}
