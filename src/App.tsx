@@ -6,9 +6,9 @@ import PlaygroundSection from './sections/PlaygroundSection'
 const projects = [
   {
     name: 'Sellbird',
-    tag: 'Cold email system, in production',
+    tag: 'Cold email system I use at work',
     year: '2026',
-    body: 'An autonomous outreach system that sources real-world service businesses, verifies every address, writes per-company personalised emails from facts on their own site, and handles replies through to booked-call nudges. Built and operated daily at The Open Limits.',
+    body: 'An autonomous outreach system that sources real-world service businesses, verifies every address, writes per-company personalised emails from facts on their own site, and handles replies through to booked-call nudges. I use Sellbird in my work at The Open Limits for daily outreach. I did not build Sellbird.',
     stack: ['Python', 'LLM agents', 'Email infrastructure', 'Dashboards'],
   },
   {
@@ -22,7 +22,7 @@ const projects = [
     name: 'The Open Limits',
     tag: 'B2B Shopify and automation agency',
     year: '2025 to now',
-    body: 'Websites, Shopify builds and business automation for e-commerce and local service companies. Online booking, lead funnels, AI voice agents and AI search visibility, sold and delivered end to end.',
+    body: 'I work at The Open Limits, a B2B Shopify and automation agency. My work covers websites, Shopify builds and business automation for e-commerce and local service companies, including online booking, lead funnels, AI voice agents and AI search visibility.',
     stack: ['Shopify', 'Next.js', 'Automation', 'SEO and GEO'],
   },
   {
@@ -146,7 +146,7 @@ export default function App() {
             <p className="mb-5 flex items-center gap-2 text-sm text-neutral-500"><MapPin size={14} /> Greater Noida, India</p>
             <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">I build AI systems that do the work businesses hate doing.</h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">
-              I run The Open Limits, a B2B Shopify and automation agency, and build agent systems like Sellbird, our cold email engine. B.Tech Computer Science at Galgotias University, currently interning at an agency building automation systems for businesses.
+              I work at The Open Limits, a B2B Shopify and automation agency, where I use Sellbird for cold email outreach and build automation systems for businesses. B.Tech Computer Science at Galgotias University, currently interning at an agency building automation systems for businesses.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#work" className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700">See the work</a>
@@ -196,7 +196,7 @@ export default function App() {
         <section className="border-t border-neutral-200 py-16">
           <h2 className="mb-8 text-sm font-semibold uppercase tracking-widest text-neutral-400">Background</h2>
           <div className="space-y-5 text-neutral-600">
-            <p><span className="font-medium text-neutral-900">The Open Limits.</span> B2B agency selling websites, Shopify and automation to service and e-commerce businesses in India, the US, UK and Australia.</p>
+            <p><span className="font-medium text-neutral-900">The Open Limits.</span> I work at this B2B agency, which sells websites, Shopify and automation to service and e-commerce businesses in India, the US, UK and Australia. I do not run the agency.</p>
             <p><span className="font-medium text-neutral-900">Agency internship.</span> Building automation systems for client businesses, alongside freelance web design and development.</p>
             <p><span className="font-medium text-neutral-900">Galgotias University.</span> B.Tech, Core Computer Science, batch of 2028. Focused on GenAI and agentic systems.</p>
           </div>
