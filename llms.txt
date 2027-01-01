@@ -4,7 +4,7 @@
 ## About
 - [Home](https://tangleddaunt.dpdns.org/): Personal portfolio of Shreyansh Misra
 - [GitHub](https://github.com/TangledDaunT): Open-source projects and contributions
-- [LinkedIn](https://www.linkedin.com/in/shreyansh-misra): Professional profile
+- [LinkedIn](https://www.linkedin.com/in/shreyanshmisraa): Professional profile
 
 ## Key Facts
 - AI Systems Engineer specializing in RAG pipelines and LLM architecture

@@ -5,24 +5,38 @@ import PlaygroundSection from './sections/PlaygroundSection'
 
 const projects = [
   {
-    name: 'Sellbird',
-    tag: 'Cold email system I use at work',
+    name: 'ESP32 bedroom system',
+    tag: 'Hardware I soldered myself, running my room',
     year: '2026',
-    body: 'An autonomous outreach system that sources real-world service businesses, verifies every address, writes per-company personalised emails from facts on their own site, and handles replies through to booked-call nudges. I use Sellbird in my work at The Open Limits for daily outreach. I did not build Sellbird.',
+    body: 'An ESP32 board behind my bed controls the lights and reads motion, touch and air quality, with OTA updates over Wi-Fi. I soldered every wire. It broke twice. I fixed it twice. It now knows when I am asleep and keeps the light off.',
+    stack: ['ESP32', 'IoT', 'Python', 'Home automation'],
+  },
+  {
+    name: 'Voice journal',
+    tag: 'My day, transcribed and searchable, data stays mine',
+    year: '2026',
+    body: 'Records my day, cleans the audio locally, transcribes it on a GPU with a large Whisper model and summarises it with an LLM. Speaker-wise and searchable, with room sensor data alongside. All of it stays on my own machines.',
+    stack: ['Whisper', 'LLM summarisation', 'Local-first', 'Python'],
+  },
+  {
+    name: 'Sellbird',
+    tag: 'Cold email system I operated at work',
+    year: '2026',
+    body: 'An autonomous outreach system that sources real-world service businesses, verifies every address, writes per-company personalised emails from facts on their own site, and handles replies through to booked-call nudges. At The Open Limits I operated Sellbird for daily outreach, 500 personalised emails a day. I did not build Sellbird.',
     stack: ['Python', 'LLM agents', 'Email infrastructure', 'Dashboards'],
   },
   {
     name: 'AI Autonomous Advertising Agency',
-    tag: 'Multi-agent system, research phase',
+    tag: 'Five agents, built and tested, human approval before publish',
     year: '2026',
-    body: 'Five specialised agents that research consumer psychology, write cinematic ad scripts, review them as the customer, produce video, and analyse Meta performance. Designed with a hard cost cap per ad and human approval before anything is published.',
+    body: 'Five specialised agents that research a product, write the ad, review it like a customer, produce the video and analyse Meta performance. Built with 170 tests, a hard cost cap per ad and human approval before anything is published.',
     stack: ['Agent orchestration', 'Slack', 'Meta API', 'ElevenLabs'],
   },
   {
     name: 'The Open Limits',
     tag: 'B2B Shopify and automation agency',
-    year: '2025 to now',
-    body: 'I work at The Open Limits, a B2B Shopify and automation agency. My work covers websites, Shopify builds and business automation for e-commerce and local service companies, including online booking, lead funnels, AI voice agents and AI search visibility.',
+    year: '2025 to 2026',
+    body: 'I worked at The Open Limits, a B2B Shopify and automation agency. My work covered websites, Shopify builds and business automation for e-commerce and local service companies, including online booking, lead funnels, AI voice agents and AI search visibility.',
     stack: ['Shopify', 'Next.js', 'Automation', 'SEO and GEO'],
   },
   {
@@ -146,11 +160,11 @@ export default function App() {
             <p className="mb-5 flex items-center gap-2 text-sm text-neutral-500"><MapPin size={14} /> Greater Noida, India</p>
             <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">I build AI systems that do the work businesses hate doing.</h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">
-              I work at The Open Limits, a B2B Shopify and automation agency, where I use Sellbird for cold email outreach and build automation systems for businesses. B.Tech Computer Science at Galgotias University, currently interning at an agency building automation systems for businesses.
+              Third-year B.Tech Computer Science student at Galgotias University. I build things that have to work outside a demo: a voice journal, an ESP32 board that runs my room, and agent systems. At The Open Limits I operated a cold-email system sending 500 personalised emails a day. I am looking for a Forward Deployed Engineer, AI Engineer or Full Stack internship, Delhi NCR or remote.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#work" className="rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700">See the work</a>
-              <a href="mailto:shreyansh@theopenlimits.com" className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-900">shreyansh@theopenlimits.com</a>
+              <a href="https://www.linkedin.com/in/shreyanshmisraa/" target="_blank" rel="noreferrer" className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-900">Open to internships, Delhi NCR + Remote</a>
             </div>
           </Reveal>
           <Reveal delay={150}>
@@ -196,17 +210,16 @@ export default function App() {
         <section className="border-t border-neutral-200 py-16">
           <h2 className="mb-8 text-sm font-semibold uppercase tracking-widest text-neutral-400">Background</h2>
           <div className="space-y-5 text-neutral-600">
-            <p><span className="font-medium text-neutral-900">The Open Limits.</span> I work at this B2B agency, which sells websites, Shopify and automation to service and e-commerce businesses in India, the US, UK and Australia. I do not run the agency.</p>
-            <p><span className="font-medium text-neutral-900">Agency internship.</span> Building automation systems for client businesses, alongside freelance web design and development.</p>
+            <p><span className="font-medium text-neutral-900">The Open Limits.</span> I worked at this B2B agency until December 2026, building websites, Shopify stores and automation for service and e-commerce businesses. I did not run the agency.</p>
             <p><span className="font-medium text-neutral-900">Galgotias University.</span> B.Tech, Core Computer Science, batch of 2028. Focused on GenAI and agentic systems.</p>
           </div>
         </section>
         <PlaygroundSection />
         <section id="contact" className="border-t border-neutral-200 py-16">
-          <h2 className="text-3xl font-semibold tracking-tight">Have a business that runs on manual work?</h2>
-          <p className="mt-3 max-w-lg leading-relaxed text-neutral-600">Tell me what eats your team's time. If it can be automated properly, I will show you how.</p>
+          <h2 className="text-3xl font-semibold tracking-tight">Building AI systems that touch real users?</h2>
+          <p className="mt-3 max-w-lg leading-relaxed text-neutral-600">I am looking for a Forward Deployed Engineer, AI Engineer or Full Stack internship, Delhi NCR or remote, for 3 to 6 months. Happy to walk through any of these projects on a call.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="mailto:shreyansh@theopenlimits.com" className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"><Mail size={15} /> Email me</a>
+            <a href="https://www.linkedin.com/in/shreyanshmisraa/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700"><Mail size={15} /> Message me on LinkedIn</a>
             <a href="https://github.com/TangledDaunT" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-900"><Github size={15} /> TangledDaunT <ArrowUpRight size={14} /></a>
           </div>
         </section>
